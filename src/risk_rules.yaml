@@ -1,0 +1,35 @@
+rules:
+  - name: payment_domain
+    type: domain
+    value: payment
+    risk: high
+    reason: "Payment domain changes affect money flow."
+
+  - name: auth_domain
+    type: domain
+    value: auth
+    risk: medium
+    reason: "Authentication and permission logic changes require caution."
+
+  - name: refund_keyword
+    type: keyword
+    value: refund
+    risk: high
+    reason: "Refund operations are financially sensitive."
+
+  - name: payment_keyword
+    type: keyword
+    value: payment
+    risk: high
+    reason: "Payment-related changes are high risk."
+
+  - name: permission_keyword
+    type: keyword
+    value: permission
+    risk: medium
+    reason: "Permission-related changes may affect access control."
+
+priority_rules:
+  - priority: high
+    raise_to: high
+    reason: "High-priority requests require stricter review."
